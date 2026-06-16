@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My FAQ Assistant</title>
+<style>
+  :root {
+    --ink: #1c2129;
+    --ink-soft: #5a6270;
+    --paper: #f6f5f2;
+    --panel: #ffffff;
+    --line: #e3e0d8;
+    --accent: #2e5d4f;
+    --accent-soft: #e6efe9;
+    --bot-bubble: #eef0ed;
+    --user-bubble: #2e5d4f;
+    --user-text: #f6f5f2;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .shell {
+    max-width: 720px;
+    margin: 0 auto;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  /* Header */
+  header {
+    padding: 22px 28px 18px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: 'Georgia', serif;
+    font-weight: 700;
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+
+  .heading-group { display: flex; flex-direction: column; }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+
+  h1 {
+    font-family: 'Georgia', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .status {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5b9279;
+  }
+
+  /* Messages */
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 78%;
+    animation: rise 0.25s ease-out;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.bot { align-self: flex-start; }
+  .msg.user { align-self: flex-end; }
+
+  .bubble {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    line-height: 1.5;
+    font-size: 14.5px;
+    white-space: pre-wrap;
+  }
+
+  .msg.bot .bubble {
+    background: var(--bot-bubble);
+    border-bottom-left-radius: 4px;
+    color: var(--ink);
+  }
+
+  .msg.user .bubble {
+    background: var(--user-bubble);
+    color: var(--user-text);
+    border-bottom-right-radius: 4px;
+  }
+
+  .match-tag {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--ink-soft);
+    padding-left: 4px;
+  }
+
+  .match-tag .score {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Typing indicator */
+  .typing {
+    display: flex;
+    gap: 4px;
+    padding: 14px 16px;
+    background: var(--bot-bubble);
+    border-radius: var(--radius);
+    border-bottom-left-radius: 4px;
+    width: fit-content;
+  }
+
+  .typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ink-soft);
+    opacity: 0.4;
+    animation: bounce 1.2s infinite ease-in-out;
+  }
+
+  .typing span:nth-child(2) { animation-delay: 0.15s; }
+  .typing span:nth-child(3) { animation-delay: 0.3s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+  }
+
+  /* Suggested questions */
+  .chips {
+    padding: 0 28px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+
+  .chips.hidden { display: none; }
+
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* Input bar */
+  .composer {
+    padding: 16px 28px 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    gap: 10px;
+  }
+
+  .composer input {
+    flex: 1;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    border-radius: 999px;
+    padding: 12px 18px;
+    font-size: 14.5px;
+    color: var(--ink);
+    outline: none;
+    font-family: inherit;
+    transition: border-color 0.15s;
+  }
+
+  .composer input:focus {
+    border-color: var(--accent);
+  }
+
+  .composer button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0 22px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+
+  .composer button:hover { background: #254a3f; }
+  .composer button:disabled { opacity: 0.5; cursor: default; }
+
+  /* Scrollbar */
+  .messages::-webkit-scrollbar { width: 6px; }
+  .messages::-webkit-scrollbar-thumb {
+    background: var(--line);
+    border-radius: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .shell { border-left: none; border-right: none; }
+    header, .messages, .chips, .composer { padding-left: 16px; padding-right: 16px; }
+    .msg { max-width: 88%; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="mark">CA</div>
+      <div class="heading-group">
+        <span class="eyebrow">ChatBot AI</span>
+        <h1>Kuki Personal Assistant</h1>
+      </div>
+      <div class="status"><span class="dot"></span> Online</div>
+    </header>
+
+    <div class="chips" id="chips"></div>
+
+    <div class="messages" id="messages">
+      <div class="msg bot">
+        <div class="bubble">Hi! I'm the CodeAlpha FAQ assistant. Ask me anything about the internship — tasks, certificates, submission, contact info, and more.</div>
+      </div>
+    </div>
+
+    <form class="composer" id="composer">
+      <input type="text" id="input" placeholder="Type your question..." autocomplete="off" autofocus>
+      <button type="submit" id="send">Send</button>
+    </form>
+  </div>
+
+<script>
+const messagesEl = document.getElementById('messages');
+const composer = document.getElementById('composer');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const chipsEl = document.getElementById('chips');
+
+function addMessage(text, sender, meta) {
+  const wrap = document.createElement('div');
+  wrap.className = `msg ${sender}`;
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  wrap.appendChild(bubble);
+
+  if (meta && meta.matched_question) {
+    const tag = document.createElement('div');
+    tag.className = 'match-tag';
+    tag.innerHTML = `Matched: "${meta.matched_question}" &nbsp;·&nbsp; <span class="score">${(meta.score * 100).toFixed(0)}% match</span>`;
+    wrap.appendChild(tag);
+  }
+
+  messagesEl.appendChild(wrap);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  return wrap;
+}
+
+function showTyping() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg bot';
+  wrap.id = 'typing-indicator';
+  wrap.innerHTML = `<div class="typing"><span></span><span></span><span></span></div>`;
+  messagesEl.appendChild(wrap);
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+}
+
+function hideTyping() {
+  const el = document.getElementById('typing-indicator');
+  if (el) el.remove();
+}
+
+async function sendMessage(text) {
+  if (!text.trim()) return;
+
+  addMessage(text, 'user');
+  input.value = '';
+  sendBtn.disabled = true;
+  chipsEl.classList.add('hidden');
+
+  showTyping();
+
+  try {
+    const res = await fetch('/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: text })
+    });
+    const data = await res.json();
+
+    // small delay so typing indicator feels natural
+    await new Promise(r => setTimeout(r, 350));
+    hideTyping();
+    addMessage(data.answer, 'bot', data);
+  } catch (err) {
+    hideTyping();
+    addMessage("Sorry, something went wrong connecting to the server.", 'bot');
+  } finally {
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+composer.addEventListener('submit', (e) => {
+  e.preventDefault();
+  sendMessage(input.value);
+});
+
+// Load suggested question chips from /faqs
+async function loadChips() {
+  try {
+    const res = await fetch('/faqs');
+    const faqs = await res.json();
+    // Pick a handful of representative questions
+    const picks = [0, 4, 7, 9].map(i => faqs[i]).filter(Boolean);
+    picks.forEach(faq => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.textContent = faq.question;
+      chip.addEventListener('click', () => sendMessage(faq.question));
+      chipsEl.appendChild(chip);
+    });
+  } catch (err) {
+    console.error('Failed to load FAQ chips', err);
+  }
+}
+
+loadChips();
+</script>
+</body>
+</html>

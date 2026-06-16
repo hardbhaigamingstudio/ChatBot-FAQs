@@ -1,0 +1,11 @@
+flask
+nltk
+scikit-learn
+ 
+
+ how to run
+ first - 1
+ cd "ChatBot FAQs"
+
+ second - 2
+ python app.py

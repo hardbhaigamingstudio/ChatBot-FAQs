@@ -1,0 +1,66 @@
+[
+  {
+    "question": "hey",
+    "answer": "hey buddy! Wassup, Good to see you...."
+  },
+  {
+    "question": "What is CodeAlpha?",
+    "answer": "CodeAlpha is a software development company that offers internship programs in fields like Artificial Intelligence, Web Development, Data Science, and more, providing students with real-world project experience."
+  },
+  {
+    "question": "How do I apply for the internship?",
+    "answer": "You can apply for the internship through the official CodeAlpha website by filling out the application form with your details and selecting your preferred domain."
+  },
+  {
+    "question": "What is the duration of the internship?",
+    "answer": "The internship duration is typically one month, but it may vary depending on the specific program and the time you take to complete your tasks."
+  },
+  {
+    "question": "Is the internship paid or unpaid?",
+    "answer": "The CodeAlpha internship is currently an unpaid, certificate-based internship that focuses on providing hands-on project experience and recognition."
+  },
+  {
+    "question": "How many tasks do I need to complete?",
+    "answer": "You need to complete a minimum of two or three tasks out of the four listed tasks in your domain to be eligible for the completion certificate."
+  },
+  {
+    "question": "What happens if I submit only one task or do not complete the minimum tasks?",
+    "answer": "If you submit only one task, your internship will be considered incomplete and a certificate will not be issued. You must complete at least two tasks."
+  },
+  {
+    "question": "How do I submit my completed tasks?",
+    "answer": "You need to submit your completed task using the Submission Form shared in your respective WhatsApp group. Please follow the instructions in the form carefully."
+  },
+  {
+    "question": "Where should I upload my source code?",
+    "answer": "You should upload your complete source code to GitHub in a repository named using the format CodeAlpha_ProjectName, replacing ProjectName with the actual name of your project."
+  },
+  {
+    "question": "Do I need to post about my internship on LinkedIn?",
+    "answer": "Yes, you are required to share your internship status on LinkedIn and tag @CodeAlpha, as well as post a video explanation of each completed project with the GitHub repository link."
+  },
+  {
+    "question": "What certificates will I receive after completing the internship?",
+    "answer": "Upon successful completion, you will receive an Internship Offer Letter, a QR-verified Completion Certificate, a Unique ID Certificate, and a Letter of Recommendation based on your performance."
+  },
+  {
+    "question": "How can I contact CodeAlpha for support?",
+    "answer": "You can contact CodeAlpha via WhatsApp at +91 9336576683, or via email at services@codealpha.tech or services.codealpha@gmail.com."
+  },
+  {
+    "question": "What are the AI internship task options?",
+    "answer": "The AI internship offers four tasks to choose from: a Language Translation Tool, a Chatbot for FAQs, AI Music Generation, and Object Detection and Tracking. You need to complete at least two or three of these."
+  },
+  {
+    "question": "Will I get job opportunities after the internship?",
+    "answer": "CodeAlpha provides job opportunities, placement support, and resume building support to interns who successfully complete the program, based on their performance."
+  },
+  {
+    "question": "Do I get a Letter of Recommendation?",
+    "answer": "Yes, a Letter of Recommendation is provided based on your performance during the internship."
+  },
+  {
+    "question": "How is my submission verified?",
+    "answer": "Your submission is verified based on the GitHub repository link, the LinkedIn video explanation post, and the details provided in the official Submission Form."
+  }
+]
